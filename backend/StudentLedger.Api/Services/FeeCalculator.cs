@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace StudentLedger.Api.Services;
 
 public sealed record CourseFeeAllocation(int CourseId, string CourseName, long Fee, long Discount, long Payable);
@@ -36,12 +38,12 @@ public static class FeeCalculator
 
         var shares = courses.Select((course, index) =>
         {
-            var numerator = checked(totalDiscount * course.Fee);
+            var numerator = new BigInteger(totalDiscount) * course.Fee;
             return new
             {
                 Course = course,
                 Index = index,
-                Discount = numerator / totalFee,
+                Discount = (long)(numerator / totalFee),
                 Remainder = numerator % totalFee
             };
         }).ToList();

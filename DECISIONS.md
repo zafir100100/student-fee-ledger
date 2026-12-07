@@ -15,7 +15,7 @@ This document records choices made where the assignment brief leaves implementat
 
 - The selected course fees are summed as whole BDT.
 - The admission discount is calculated once against the total fee: `round(totalFee * discountPercent / 100)` using midpoint-away-from-zero. This satisfies the explicit `.5 rounds up` rule.
-- A per-course discount is needed for the UI, but the brief only defines the total discount. To ensure the displayed course rows exactly reconcile with the total, the total discount is distributed proportionally by course fee using the largest-remainder method. Ties are resolved in the selected-course order.
+- A per-course discount is needed for the UI, but the brief only defines the total discount. To ensure the displayed course rows exactly reconcile with the total, the total discount is distributed proportionally by course fee using the largest-remainder method. Ties are resolved by course ID order, which is stable for an admission request.
 - The selected course name and fee, per-course discount, and payable amount are stored as immutable admission snapshots. Editing the current course fee never changes an existing ledger.
 
 ## Concurrency and receipt numbering
