@@ -1,0 +1,20 @@
+# .NET build artifacts
+**/bin/
+**/obj/
+**/.vs/
+*.user
+
+# Node build artifacts
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Local environment and runtime data
+.env
+.env.*.local
+*.log
+.DS_Store
+
+# Docker and editor files
+.vscode/
+.idea/
