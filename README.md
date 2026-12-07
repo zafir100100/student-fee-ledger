@@ -55,7 +55,7 @@ The tests cover the fee/discount calculation and deterministic course-level disc
 
 ## Configuration
 
-Compose defaults are suitable for local evaluation. Override them through a root `.env` file or environment variables:
+Compose defaults are suitable for local evaluation. Copy `.env.example` to `.env` and change the values as needed, or override them through environment variables:
 
 | Variable | Default | Purpose |
 |---|---|---|

@@ -83,7 +83,7 @@ public sealed class LedgerService(
                 program.Name,
                 program.Description,
                 program.Courses
-                    .OrderBy(course => course.Name)
+                    .OrderBy(course => course.Id)
                     .Select(course => new CourseResponse(course.Id, course.Name, course.FeeAmount))
                     .ToList()))
             .ToListAsync(cancellationToken);
