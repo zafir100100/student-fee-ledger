@@ -14,12 +14,12 @@ No local .NET or Node.js installation is required to run the application.
 From the project root:
 
 ```bash
-docker compose up --build
+docker compose up
 ```
 
 Open the React application at <http://localhost:3000>. The backend API is available at <http://localhost:8080>, and Swagger UI is at <http://localhost:8080/swagger>.
 
-The first startup builds the containers, starts PostgreSQL and Redis, and creates the database schema. Use `Ctrl+C` to stop the foreground stack. To stop and remove containers while preserving database data, run:
+The first startup builds the containers, starts PostgreSQL and Redis, waits for the API health check, and creates the database schema. To force a rebuild after changing source files, use `docker compose up --build`. Use `Ctrl+C` to stop the foreground stack. To stop and remove containers while preserving database data, run:
 
 ```bash
 docker compose down
