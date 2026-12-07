@@ -308,6 +308,24 @@ textarea.form-control { min-height: auto; }
 .alert-danger { background: #fff0ef; color: #a64b50; }
 .alert-warning { background: #fff6e8; color: #92662b; }
 
+ .render-error-page {
+  min-height: 100vh;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  background: #f3f6fa;
+}
+.render-error-card {
+  width: min(480px, 100%);
+  padding: 30px;
+  border: 1px solid #e5ebf2;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.render-error-card h1 { margin: 0; color: #1b344e; font-size: 23px; font-weight: 780; }
+.render-error-card p:not(.eyebrow) { margin: 10px 0 20px; color: #7d8b9c; font-size: 13px; line-height: 1.6; }
+
 @media (max-width: 1050px) {
   .app-body { grid-template-columns: 190px minmax(0, 1fr); }
   .main-content { padding: 27px 24px 20px; }
