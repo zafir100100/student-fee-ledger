@@ -2,6 +2,8 @@
 
 A Dockerized student fee ledger for a multi-branch training institute. The application uses .NET 8, PostgreSQL, Redis, and React 18.
 
+<img width="1466" height="1256" alt="image" src="https://github.com/user-attachments/assets/5e5041cb-4e61-418f-8984-e28cc3aedea0" />
+
 ## Requirements
 
 - Docker Engine and the Docker Compose plugin
