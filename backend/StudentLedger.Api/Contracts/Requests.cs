@@ -22,6 +22,6 @@ public sealed record CreateStudentRequest(
 public sealed record CreatePaymentRequest(
     int BranchId,
     long Amount,
-    DateTimeOffset? ReceivedAt);
+    string? ReceivedAt);
 
 public sealed record ReversePaymentRequest(string Reason);

@@ -1,5 +1,6 @@
 using System.Data;
 using System.Globalization;
+using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using StudentLedger.Api.Contracts;
 using StudentLedger.Api.Data;
@@ -165,8 +166,8 @@ public sealed class LedgerService(
         var fullName = RequireText(request.FullName, "Student name", 180);
         var phone = RequireText(request.Phone, "Mobile number", 40);
 
-        if (request.DiscountPercent is < 0 or > 100
-            || decimal.Round(request.DiscountPercent, 2, MidpointRounding.AwayFromZero) != request.DiscountPercent)
+        var discountScale = (decimal.GetBits(request.DiscountPercent)[3] >> 16) & 0x7F;
+        if (request.DiscountPercent is < 0 or > 100 || discountScale > 2)
         {
             throw new ApiException(StatusCodes.Status400BadRequest,
                 "Discount must be between 0 and 100, with no more than two decimal places.");
@@ -285,6 +286,7 @@ public sealed class LedgerService(
     {
         var student = await db.Students
             .AsNoTracking()
+            .AsSplitQuery()
             .Include(item => item.AdmissionBranch)
             .Include(item => item.Program)
             .Include(item => item.Courses)
@@ -354,7 +356,22 @@ public sealed class LedgerService(
                 "Payment amount must be a positive whole amount in BDT.");
         }
 
-        var receivedAtUtc = request.ReceivedAt?.UtcDateTime ?? DateTime.UtcNow;
+        var receivedAtUtc = DateTime.UtcNow;
+        if (!string.IsNullOrWhiteSpace(request.ReceivedAt))
+        {
+            var timestamp = request.ReceivedAt.Trim();
+            var hasExplicitOffset = timestamp.EndsWith("Z", StringComparison.OrdinalIgnoreCase)
+                                    || Regex.IsMatch(timestamp, @"[+-]\d{2}:\d{2}$", RegexOptions.CultureInvariant);
+            if (!hasExplicitOffset
+                || !DateTimeOffset.TryParse(timestamp, CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsedTimestamp))
+            {
+                throw new ApiException(StatusCodes.Status400BadRequest,
+                    "Received time must be an ISO-8601 timestamp with a timezone offset, such as +06:00 or Z.");
+            }
+
+            receivedAtUtc = parsedTimestamp.UtcDateTime;
+        }
+
         if (receivedAtUtc > DateTime.UtcNow)
         {
             throw new ApiException(StatusCodes.Status400BadRequest,

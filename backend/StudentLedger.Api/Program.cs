@@ -29,7 +29,15 @@ app.UseCors();
 app.UseSwagger();
 app.UseSwaggerUI();
 
-app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+app.MapGet("/health", async (LedgerDbContext db, CancellationToken cancellationToken) =>
+{
+    if (await db.Database.CanConnectAsync(cancellationToken))
+    {
+        return (IResult)Results.Ok(new { status = "ok" });
+    }
+
+    return Results.Problem("Database is unavailable.", statusCode: StatusCodes.Status503ServiceUnavailable);
+});
 
 var branches = app.MapGroup("/branches");
 branches.MapGet("", async (LedgerService service, CancellationToken cancellationToken) =>
