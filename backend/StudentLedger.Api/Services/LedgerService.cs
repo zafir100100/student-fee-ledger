@@ -252,7 +252,9 @@ public sealed class LedgerService(
         if (!string.IsNullOrWhiteSpace(search))
         {
             var term = search.Trim();
-            query = query.Where(student => student.FullName.Contains(term) || student.Phone.Contains(term));
+            var normalizedTerm = term.ToLowerInvariant();
+            query = query.Where(student => student.FullName.ToLower().Contains(normalizedTerm)
+                                           || student.Phone.ToLower().Contains(normalizedTerm));
         }
 
         return await query
